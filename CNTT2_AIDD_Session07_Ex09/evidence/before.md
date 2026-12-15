@@ -9,3 +9,4 @@ Chạy ứng dụng gốc trong Chrome với cơ sở dữ liệu thử riêng. 
 | 3. Đổi lịch “Họp nhóm tuần” ngày 14/12/2026 | Từ chối 08:00–12:00, giữ 09:00–10:00 | PATCH trả 200. Sau khi tải lại, [lịch hiển thị 08:00–12:00](05-old-reschedule.png). | **Không đạt** |
 
 SQLite xác nhận lịch số 1 có `cancelled_at` khác NULL và lịch số 6 đang giữ chỗ từ 08:00 đến 12:00. Nhánh đổi giờ chỉ kiểm tra thứ tự giờ và trùng phòng, bỏ qua `checkDuration`. Cần kiểm tra thời lượng trước khi hủy lịch cũ.
+
