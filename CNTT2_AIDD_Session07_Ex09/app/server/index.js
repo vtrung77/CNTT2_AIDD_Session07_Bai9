@@ -44,7 +44,7 @@ createServer(async (request, response) => {
     if (!roomId || !owner || !title || !date || !startTime || !endTime || endTime <= startTime) {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
-    const durationError = checkDuration(startTime, endTime);
+    const durationError = checkDuration(roomId, startTime, endTime);
     if (durationError) return send(response, 400, {error: durationError});
     const clash = db
       .prepare('SELECT id FROM bookings WHERE room_id = ? AND date = ? AND cancelled_at IS NULL AND start_time < ? AND end_time > ?')
@@ -85,6 +85,8 @@ createServer(async (request, response) => {
     if (!existing) {
       return send(response, 404, {error: 'Không tìm thấy'});
     }
+    const durationError = checkDuration(existing.room_id, startTime, endTime);
+    if (durationError) return send(response, 400, {error: durationError});
     const clash = db
       .prepare('SELECT id FROM bookings WHERE room_id = ? AND date = ? AND cancelled_at IS NULL AND id != ? AND start_time < ? AND end_time > ?')
       .get(existing.room_id, existing.date, id, endTime, startTime);
